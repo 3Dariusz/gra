@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Kółko i krzyżyk z robotem</title>
+<meta name="description" content="Zagraj w kółko i krzyżyk z robotem przemysłowym, który odpowiada sadząc maki.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#161616;color:#F2F2EE;font:16px/1.4 Inter,"Segoe UI",Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+canvas{position:fixed;inset:0;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#stan,#zaslona{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+#zaslona{background:#161616;opacity:0;transition:opacity .2s;pointer-events:none}
+.ui[hidden]{display:none}
+#gora{position:fixed;inset:calc(12px + env(safe-area-inset-top)) 12px auto;display:grid;justify-items:center;gap:8px;pointer-events:none}
+#wynik{display:flex;align-items:center;gap:14px;margin:0;background:#161616c7;padding:7px 18px;border-radius:99px;font-weight:600;font-variant-numeric:tabular-nums}
+#wynik b{font-size:20px}#wynik i{width:13px;height:13px;border-radius:99px;display:inline-block;margin-right:7px}
+#napis{margin:0;background:#161616c7;padding:6px 16px;border-radius:99px;font-size:16px}
+#dol{position:fixed;inset:auto 0 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}
+#poz{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));font-size:14px;margin:0;pointer-events:none;text-shadow:0 1px 3px #000}
+#fps{position:fixed;left:14px;bottom:calc(74px + env(safe-area-inset-bottom));font-size:13px;margin:0;opacity:.75;pointer-events:none;text-shadow:0 1px 3px #000}
+button{font:600 15px Inter,"Segoe UI",Arial,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:99px;background:#242424;color:#F2F2EE;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{outline:2px solid #C3D219;color:#C3D219}button:focus-visible{outline:3px solid #F2F2EE}
+button.wazny{background:#C3D219;color:#111}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<div id="stan" role="status">Wczytuję pole gry</div>
+<div id="gora" class="ui" hidden><p id="wynik"><span><i style="background:#F2F2EE"></i>Ty</span><b id="ty">0</b><span>:</span><b id="rob">0</b><span>Robot<i style="background:#D8251C;margin:0 0 0 7px"></i></span></p><p id="napis" role="status">Twój ruch</p></div>
+<p id="fps" class="ui" hidden></p>
+<p id="poz" class="ui" hidden>Poziom 1</p>
+<div id="dol" class="ui" hidden><button id="graj">Nowa gra</button><button id="kam">Kamera</button></div>
+<div id="zaslona"></div>
+<script>{const z=m=>{const s=document.getElementById('stan');if(s)s.textContent='Gra się nie uruchomiła: '+m};addEventListener('error',e=>z(e.message||'nie wczytał się plik'),true);addEventListener('unhandledrejection',e=>z(e.reason&&e.reason.message||e.reason))}</script>
+<script type="module" src="src/gra.js"></script>
+</body></html>
